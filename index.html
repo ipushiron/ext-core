@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="minimal-ui, width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Agar.io</title>
+  <link id="favicon" rel="icon" type="image/png" href="favicon-32x32.png" />
+  <link href="https://fonts.googleapis.com/css?family=Ubuntu:700" rel="stylesheet" type="text/css" />
+  <link href="css/master.css" rel="stylesheet" type="text/css" />
+  <link href="css/ext-core.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+  <div id="fb-root"></div>
+
+  <div id="overlays" style="display:none; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 200;">
+    <div id="helloContainer" data-logged-in="0" data-has-account-data="0" data-party-state="0" data-results-state="0" data-gamemode="">
+      <!-- Left side: Profile & Shop/Boost (Phase 2) -->
+      <div class="side-container">
+        <div class="agario-panel agario-side-panel agario-profile-panel">
+          <div class="clearfix" style="margin-bottom: 16px;">
+            <img class="agario-profile-picture" src="mc/img/profilepic_guest.png" alt="Profile" />
+            <div class="agario-profile-name-container">
+              <div class="agario-wallet-container">
+                <span class="agario-wallet-label">0</span>
+                <img src="mc/img/currency_icon.png" class="agario-wallet-currency" alt="Coins" />
+                <div class="agario-wallet-plus"><span>+</span></div>
+              </div>
+              <div class="agario-profile-name">Guest</div>
+            </div>
+          </div>
+          <div style="position: relative; margin-bottom: -15px;" class="clearfix">
+            <div class="agario-exp-bar progress">
+              <span class="progress-bar-text">0/50 XP</span>
+              <div class="progress-bar progress-bar-striped" style="width: 0%;"></div>
+            </div>
+            <div class="progress-bar-border"></div>
+            <div class="progress-bar-star">1</div>
+          </div>
+        </div>
+
+        <div class="agario-loggedout-panel">
+          <img src="img/login-perks.png" alt="Login perks" />
+        </div>
+
+        <div class="agario-panel agario-side-panel agario-panel-freecoins" style="position:relative;">
+          <button id="freeCoins" type="button" class="btn btn-primary btn-success btn-freecoins" style="line-height: 24px;" data-itr="menu_main_free_coins"></button>
+          <br clear="both" />
+        </div>
+
+        <div class="agario-panel agario-side-panel agario-shop-panel" style="position:relative;">
+          <div class="form-group" id="agario-second-buttons">
+            <button id="openShopBtn" type="button" class="btn btn-primary btn-shop" style="line-height: 24px;" data-itr="shop"></button>
+            <br clear="both" />
+          </div>
+          <div class="shop-left-container">
+            <div id="skinButton" class="circle bordered" style="cursor:pointer; height:92px;">
+              <div class="circle big green" style="top:75px;"><span class="outlined-text plus-text" style="cursor:pointer;line-height: 26px;">+</span></div>
+              <img id="equippedSkinImg" class="circle bordered" src="" width="96" height="96" style="height: 96px; border: 3px solid rgb(131, 131, 131); display:none;" alt="Equipped Skin" />
+              <span id="skinLabel" class="outlined-text" style="display: block;" data-itr="main_menu_skins"></span>
+            </div>
+          </div>
+          <div class="vertical-line" style="min-height:115px;"></div>
+          <div class="shop-right-container">
+            <div style="position:relative;">
+              <div id="boostButton" class="shop-power">
+                <div class="circle small green"><span class="outlined-text" style="cursor:pointer">+</span></div>
+                <img src="mc/img/xpboost_3x_shop.png" style="vertical-align:top; width:60px; display:block;margin:auto;" alt="XP Boost" />
+                <span class="timer"></span>
+              </div>
+              <div id="massButton" class="shop-power">
+                <div class="circle small green"><span class="outlined-text" style="cursor:pointer">+</span></div>
+                <img src="mc/img/massboost_3x_shop.png" style="vertical-align:top; width:60px; display:block;margin:auto;" alt="Mass Boost" />
+                <span class="timer"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Main Play Panel -->
+      <div id="mainPanel" class="agario-panel">
+        <div role="form">
+          <div class="form-group clearfix">
+            <div style="float: left; margin-left: 20px;"><h2>Agar.io</h2></div>
+          </div>
+
+          <div class="form-group clearfix">
+            <input id="nick" class="form-control" placeholder="Nick" maxlength="15" autofocus />
+            <select id="gamemode" class="form-control" required>
+              <option value="" data-itr="gamemode_ffa"></option>
+              <option value=":teams" data-itr="gamemode_teams"></option>
+              <option value=":experimental" data-itr="gamemode_experimental"></option>
+              <option value=":party" data-itr="party"></option>
+            </select>
+          </div>
+
+          <div id="locationUnknown">
+            <select id="region" class="form-control" required>
+              <option disabled value="" data-itr="region_select"></option>
+              <option value="US-Atlanta" data-itr="region_north_america"></option>
+              <option value="BR-Brazil" data-itr="region_south_america"></option>
+              <option value="EU-London" data-itr="region_europe"></option>
+              <option value="RU-Russia" data-itr="region_russia"></option>
+              <option value="TK-Turkey" data-itr="region_turkey"></option>
+              <option value="JP-Tokyo" data-itr="region_east_asia"></option>
+              <option value="CN-China" data-itr="region_china"></option>
+              <option value="SG-Singapore" data-itr="region_oceania"></option>
+            </select>
+          </div>
+
+          <div class="form-group" id="agario-main-buttons">
+            <div class="row">
+              <button id="btnSettings" type="button" class="btn btn-info btn-settings">
+                <i class="glyphicon glyphicon-cog"></i>
+              </button>
+              <button id="btnPlay" disabled type="button" class="btn btn-play btn-primary btn-needs-server" data-itr="play"></button>
+              <button id="btnPlayGuest" disabled type="button" class="btn btn-play-guest btn-success btn-needs-server" data-itr="play_as_guest"></button>
+              <button id="btnLoginPlay" disabled type="button" class="btn btn-warning btn-login-play btn-needs-server" data-itr="login_and_play"></button>
+            </div>
+
+            <div id="socialLoginContainer" style="display:none;">
+              <div class="row">
+                <button id="btnFbLogin" type="button" class="col-lg-12 col-md-12 btn btn-primary btn-login btn-fb">
+                  <span class="social social-facebook fb-icon"></span>
+                  <span class="btn-text" data-itr="menu_login_facebook"></span>
+                </button>
+              </div>
+              <div class="row">
+                <button id="gplusLogin" type="button" class="col-lg-12 col-md-12 btn btn-primary btn-gplus btn-login">
+                  <span class="gplus-icon"></span>
+                  <span class="btn-text" data-itr="menu_login_google"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="settings" class="checkbox" style="display:none;">
+            <div style="float: left; width: 200px;">
+              <div id="options" style="margin: 6px; font-size: 12px;">
+                <label><input type="checkbox" id="noSkins" /><span data-itr="option_no_skins"></span></label>
+                <label><input type="checkbox" id="noNames" /><span data-itr="option_no_names"></span></label>
+                <label><input type="checkbox" id="noColors" /><span data-itr="option_no_colors"></span></label>
+                <label><input type="checkbox" id="showMass" /><span data-itr="option_show_mass"></span></label>
+                <label><input type="checkbox" id="darkTheme" /><span data-itr="option_dark_theme"></span></label>
+                <label><input type="checkbox" id="skipStats" /><span data-itr="option_skip_stats"></span></label>
+              </div>
+            </div>
+
+            <div style="float: right; width: 120px;">
+              <button id="btnSpectate" type="button" disabled class="btn btn-warning btn-spectate btn-needs-server" data-itr="spectate"></button>
+              <button id="btnLogout" type="button" class="btn btn-danger btn-logout" data-itr="logout"></button>
+            </div>
+
+            <br clear="both" />
+            <div id="tags-container">
+              <span id="user-id-tag"></span>
+              <span id="version-tag"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="instructions">
+          <hr />
+          <center>
+            <span class="text-muted">
+              <span data-itr="instructions_mouse"></span><br />
+              <span data-itr="instructions_space"></span><br />
+              <span data-itr="instructions_w"></span><br />
+            </span>
+          </center>
+        </div>
+      </div>
+
+      <!-- Center: Match Results Panel -->
+      <div id="stats" style="display: none;" class="agario-panel">
+        <h2><center>Match Results</center></h2>
+        <canvas id="statsGraph" width="350" height="230"></canvas>
+
+        <div id="statsPelletsContainer">
+          <span id="statsText" class="stats-food-eaten">0</span>
+          <span id="statsSubtext" data-itr="stats_food_eaten"></span>
+        </div>
+        <div id="statsHighestMassContainer">
+          <span id="statsText" class="stats-highest-mass">0</span>
+          <span id="statsSubtext" data-itr="stats_highest_mass"></span>
+        </div>
+        <div id="statsTimeAliveContainer">
+          <span id="statsText" class="stats-time-alive">0:00</span>
+          <span id="statsSubtext" data-itr="stats_time_alive"></span>
+        </div>
+        <div id="statsTimeLeaderboardContainer">
+          <span id="statsText" class="stats-leaderboard-time">0:00</span>
+          <span id="statsSubtext" data-itr="stats_leaderboard_time"></span>
+        </div>
+        <div id="statsPlayerCellsEatenContainer">
+          <span id="statsText" class="stats-cells-eaten">0</span>
+          <span id="statsSubtext" data-itr="stats_cells_eaten"></span>
+        </div>
+        <div id="statsTopPositionContainer">
+          <span id="statsText" class="stats-top-position">:(</span>
+          <span id="statsSubtext" data-itr="stats_top_position"></span>
+        </div>
+
+        <button id="statsContinue" type="button" class="btn btn-primary" data-itr="continue"></button>
+      </div>
+
+      <!-- Right side: Party Panel -->
+      <div class="side-container">
+        <div class="agario-party">
+          <div class="agario-panel agario-side-panel agario-party-0">
+            <h4><center data-itr="party"></center></h4>
+            <div style="margin-bottom: 12px;" data-itr="party_description"></div>
+            <div class="clearfix" style="margin: 0px -10px 0px -10px;">
+              <button id="btnCreateParty" type="button" class="btn btn-primary" style="width: 102.5px; float: left;" data-itr="create_party"></button>
+              <button id="btnShowJoinParty" type="button" class="btn btn-primary" style="width: 102.5px; float: right;" data-itr="join_party"></button>
+            </div>
+          </div>
+
+          <div class="agario-panel agario-side-panel agario-party-1">
+            <h4><center data-itr="party"></center></h4>
+            <div style="margin-bottom: 12px;" data-itr="create_party_instructions"></div>
+            <div class="clearfix">
+              <input type="text" value="??????" readonly class="partyToken form-control" style="cursor: text; width: 130px; float: left; border-radius: 4px 0px 0px 4px;" />
+              <button type="button" class="btn btn-primary copy-party-token" style="float: right; width: 60px; border-radius: 0px 4px 4px 0px;">Copy</button>
+            </div>
+          </div>
+
+          <div class="agario-panel agario-side-panel agario-party-2">
+            <h4><center data-itr="party"></center></h4>
+            <div style="margin-bottom: 12px;" data-itr="join_party_instructions"></div>
+            <input id="joinPartyToken" type="text" value="" class="form-control" />
+            <div class="clearfix" style="margin: 10px -10px 0px -10px;">
+              <button id="btnJoinPartyConfirm" type="button" class="btn btn-primary" style="width: 210px; float: right;" data-itr="join_party"></button>
+            </div>
+          </div>
+
+          <div class="agario-panel agario-side-panel agario-party-3" style="padding: 16px; text-align: center;">
+            <div class="creating-party-text" data-itr="creating_party"></div>
+          </div>
+
+          <div class="agario-panel agario-side-panel agario-party-4" style="padding: 16px; text-align: center;">
+            <div class="creating-party-text" data-itr="joining_party"></div>
+          </div>
+
+          <div class="agario-panel agario-side-panel agario-party-5">
+            <h4><center data-itr="party"></center></h4>
+            <div style="margin-bottom: 12px;" data-itr="joined_party_instructions"></div>
+            <div class="clearfix">
+              <input type="text" value="??????" readonly class="partyToken form-control" style="cursor: text; width: 125px; float: left;" />
+              <button type="button" class="btn btn-primary copy-party-token" style="float: right; width: 60px;">Copy</button>
+            </div>
+          </div>
+
+          <div class="agario-panel agario-side-panel agario-party-6">
+            <h4><center data-itr="party"></center></h4>
+            <div style="margin-bottom: 12px;" data-itr="party_join_error"></div>
+            <div class="clearfix" style="margin: 10px -10px 0px -10px;">
+              <button id="btnPartyBack" type="button" class="btn btn-primary btn-block" data-itr="back_button"></button>
+            </div>
+          </div>
+
+          <div style="position: absolute; right: 10px; top: 4px;">
+            <button id="btnCancelParty" type="button" class="close">&times;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="connecting" style="display: none; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 100;">
+    <div class="connecting-panel" style="width: 350px; background-color: #FFFFFF; margin: auto auto auto -175px; border-radius: 15px; padding: 5px 15px 5px 15px;">
+      <h2 data-itr="connecting"></h2>
+      <p data-itr="connect_help"></p>
+    </div>
+  </div>
+
+  <div id="shopModalOverlay" role="dialog" aria-modal="true" aria-label="Shop">
+    <div id="shopModal">
+      <div class="shop-modal-header">
+        <h3>Shop &amp; Boosts</h3>
+        <div class="shop-modal-wallet">
+          <span id="shopModalCoins">Coins: 0</span>
+          <span id="shopModalDna">DNA: 0</span>
+          <button id="shopModalClose" type="button" class="close" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <div class="shop-modal-tabs">
+        <button type="button" class="btn btn-default active" data-shop-tab="owned">My Skins</button>
+        <button type="button" class="btn btn-default" data-shop-tab="skins">Skin Shop</button>
+        <button type="button" class="btn btn-default" data-shop-tab="mass">Mass Boost</button>
+        <button type="button" class="btn btn-default" data-shop-tab="xp">XP Boost</button>
+      </div>
+      <div id="shopModalStatus" class="shop-modal-status"></div>
+      <div id="shopModalBody" class="shop-modal-body"></div>
+    </div>
+  </div>
+
+  <canvas id="canvas" width="800" height="600"></canvas>
+  <div style="font-family:'Ubuntu'">&nbsp;</div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
